@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neural Track — Client Pipeline &amp; Scope</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="858da30723e5e8b9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0D11',
+        'on-surface': '#EEF0FC',
+        'on-surface-variant': '#A8ABB6',
+        'surface-container-low': '#101319',
+        'surface-container': '#141820',
+        'surface-container-high': '#1B202B',
+        'surface-container-highest': '#232936',
+        'outline': '#5B5E68',
+        'outline-variant': '#232936',
+        'primary': '#00E5FF',
+        'on-primary': '#001F24',
+        'primary-container': '#00363D',
+        'on-primary-container': '#9CF0FF',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .focus-glow { box-shadow: 0 0 16px rgba(0, 229, 255, 0.25); }
+    .focus-card-glow { box-shadow: 0 0 24px rgba(0, 229, 255, 0.08); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen w-full flex flex-col lg:flex-row bg-surface">
+
+    <!-- Persistent Left Navigation Rail (240px) -->
+    <aside class="w-full lg:w-[240px] shrink-0 min-h-screen bg-surface-container-low border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col justify-between p-gutter-md gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-2 pt-1">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded bg-primary-container border border-primary/40 flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">deployed_code</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">Neural Track</span>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">v2.4</span>
+        </div>
+
+        <div class="bg-surface-container border border-primary/40 rounded-md p-3 focus-card-glow flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-primary focus-glow shrink-0" aria-hidden="true"></span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">FOCUS LOCK</span>
+              <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">ACTIVE</span>
+            </div>
+          </div>
+          <button data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="true" aria-label="Focus Lock Active" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-primary focus-glow">
+            <span class="translate-x-4 inline-block h-3.5 w-3.5 rounded-full bg-on-primary"></span>
+          </button>
+        </div>
+
+        <nav aria-label="Workspace Domains" class="flex flex-col gap-1">
+          <a href="../command-center/FocusOSCommandCenter.html" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">space_dashboard</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Command Center</span>
+            </span>
+          </a>
+          <a href="../school/AcademicUnits.html" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">School</span>
+            </span>
+            <span class="font-mono text-mono-sm text-warning" data-design-text-token="mono-sm">46h</span>
+          </a>
+          <a href="../ventures/VenturesWorkspace.html" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rocket_launch</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Ventures</span>
+            </span>
+            <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">+14%</span>
+          </a>
+          <a href="ClientPipeline.html" class="flex items-center justify-between px-3 py-2 rounded bg-primary-container/60 border border-primary/30 text-on-primary-container">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">work</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Clients</span>
+            </span>
+            <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-label="Scope creep alert"></span>
+          </a>
+          <a href="../gym-habits/GymAndHabits.html" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fitness_center</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Personal Wellness</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Push</span>
+          </a>
+          <a href="../waitlist/WaitlistIncubator.html" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lightbulb</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Idea Waitlist</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">14</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="bg-surface-container border border-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Locked Project</span>
+          <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">lock</span>
+        </div>
+        <div class="flex items-baseline justify-between gap-2">
+          <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Client Portal MVP</span>
+          <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">72%</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+          <div class="h-full bg-primary rounded-full" style="width: 72%;"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="min-h-[64px] bg-surface-container-low border-b border-outline-variant px-gutter-xl py-2 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap">Tue, Dec 1</span>
+          <span class="h-4 w-px bg-outline-variant" aria-hidden="true"></span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-warning/30 font-label text-label-sm whitespace-nowrap">
+            2 Scope Creep Alerts (+10h unbilled)
+          </span>
+        </div>
+        <div class="flex-1 max-w-md min-w-[220px]">
+          <form class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">bolt</span>
+            <input type="text" placeholder="Log client deliverable or scope request..." aria-label="Global quick capture" class="w-full bg-surface-container border border-outline-variant rounded pl-9 pr-16 py-1.5 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            <kbd class="absolute right-2.5 px-1.5 py-0.5 rounded-sm bg-surface-container-highest border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Ctrl+K</kbd>
+          </form>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-mono-sm text-primary">$8,400 Active Pipeline</span>
+        </div>
+      </header>
+
+      <main class="flex-1 min-w-0 p-gutter-xl flex flex-col gap-gutter-lg">
+        <div>
+          <h1 class="font-display text-display-sm text-on-surface">Client Pipeline &amp; Scope Tracker</h1>
+          <p class="text-body-md text-on-surface-variant">Track delivery stages, retainer burn, and unbilled scope requests before they erode margins.</p>
+        </div>
+
+        <!-- 4-Column Pipeline Board -->
+        <section aria-label="Client Pipeline Stages" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-gutter-md items-stretch">
+          <!-- Discovery -->
+          <div class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+            <header class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant uppercase">Discovery</span>
+              <span class="font-mono text-mono-sm text-on-surface">1</span>
+            </header>
+            <div class="bg-surface-container-low border border-outline-variant rounded p-3 flex flex-col gap-1.5">
+              <span class="font-title text-title-sm text-on-surface">Analytics SDK Audit</span>
+              <span class="text-body-sm text-on-surface-variant">Veloce Labs · $1,800</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">Proposal sent</span>
+            </div>
+          </div>
+
+          <!-- In Progress -->
+          <div class="bg-surface-container border border-primary/40 rounded-md p-4 flex flex-col gap-3">
+            <header class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-primary uppercase">In Progress</span>
+              <span class="font-mono text-mono-sm text-primary">2</span>
+            </header>
+            <div class="bg-surface-container-high border border-primary/40 rounded p-3 flex flex-col gap-2">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-sm text-on-surface">Client Portal MVP</span>
+                <span class="font-mono text-mono-sm text-primary">72%</span>
+              </div>
+              <span class="text-body-sm text-on-surface-variant">Northstar Ops · $4,200</span>
+              <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                <div class="h-full bg-primary rounded-full" style="width: 72%;"></div>
+              </div>
+            </div>
+            <div class="bg-surface-container-low border border-outline-variant rounded p-3 flex flex-col gap-1.5">
+              <span class="font-title text-title-sm text-on-surface">Stripe Billing Sync</span>
+              <span class="text-body-sm text-on-surface-variant">Kinetix · $1,200</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">45% complete</span>
+            </div>
+          </div>
+
+          <!-- Review -->
+          <div class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+            <header class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-warning uppercase">Review</span>
+              <span class="font-mono text-mono-sm text-warning">1</span>
+            </header>
+            <div class="bg-surface-container-low border border-outline-variant rounded p-3 flex flex-col gap-1.5">
+              <span class="font-title text-title-sm text-on-surface">FinTech Landing Redesign</span>
+              <span class="text-body-sm text-on-surface-variant">ArcPay · $1,200</span>
+              <span class="font-mono text-mono-sm text-warning">Awaiting sign-off</span>
+            </div>
+          </div>
+
+          <!-- Delivered -->
+          <div class="bg-surface-container border border-outline-variant rounded-md p-4 flex flex-col gap-3">
+            <header class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-success uppercase">Delivered</span>
+              <span class="font-mono text-mono-sm text-success">4</span>
+            </header>
+            <div class="bg-surface-container-low border border-outline-variant rounded p-3 flex flex-col gap-1.5">
+              <span class="font-title text-title-sm text-on-surface">Onboarding Flow v2</span>
+              <span class="text-body-sm text-on-surface-variant">Boreal AI · Paid</span>
+              <span class="font-mono text-mono-sm text-success">Nov 21</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Scope Creep Radar -->
+        <section class="bg-surface-container border border-warning/40 rounded-md p-gutter-lg flex flex-col gap-4">
+          <header class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">warning</span>
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface">Scope Creep Radar</h2>
+                <p class="text-body-sm text-on-surface-variant">Out-of-scope requests flagged for change orders before implementation</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-sm bg-warning-container text-on-warning-container font-mono text-mono-sm">+10h Unbilled ($1,250)</span>
+          </header>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div class="bg-surface-container-low border border-outline-variant rounded p-3.5 flex items-center justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-sm text-on-surface">Custom CSV &amp; Audit Export Module</span>
+                <span class="text-body-sm text-on-surface-variant">Northstar Ops · Est. +6h ($750)</span>
+              </div>
+              <button type="button" class="shrink-0 px-3 py-1.5 rounded bg-warning text-on-warning font-label text-label-sm hover:opacity-90">
+                Send Change Order
+              </button>
+            </div>
+            <div class="bg-surface-container-low border border-outline-variant rounded p-3.5 flex items-center justify-between gap-3">
+              <div class="flex flex-col gap-1">
+                <span class="font-title text-title-sm text-on-surface">Multi-Tenant SSO Role Mapping</span>
+                <span class="text-body-sm text-on-surface-variant">Northstar Ops · Est. +4h ($500)</span>
+              </div>
+              <button type="button" class="shrink-0 px-3 py-1.5 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-warning/60">
+                Defer to Phase 3
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

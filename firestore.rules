@@ -1,0 +1,282 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Primitive Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidSettingsMap(s) {
+      return s is map
+        && s.keys().hasAll([
+          'lockedProjectTitle',
+          'lockedProjectDomain',
+          'pomodoroMinutes',
+          'degreeCreditsDone',
+          'degreeCreditsTotal',
+          'daysRemaining',
+          'dailyStudyFloorMins',
+          'activeUsersTarget',
+          'shippingVelocity',
+          'avgCycleTime'
+        ])
+        && s.keys().hasOnly([
+          'lockedProjectTitle',
+          'lockedProjectDomain',
+          'pomodoroMinutes',
+          'degreeCreditsDone',
+          'degreeCreditsTotal',
+          'daysRemaining',
+          'dailyStudyFloorMins',
+          'activeUsersTarget',
+          'shippingVelocity',
+          'avgCycleTime'
+        ])
+        && s.lockedProjectTitle is string && s.lockedProjectTitle.size() <= 160
+        && s.lockedProjectDomain is string && s.lockedProjectDomain.size() <= 80
+        && s.pomodoroMinutes is int && s.pomodoroMinutes >= 1 && s.pomodoroMinutes <= 240
+        && s.degreeCreditsDone is int && s.degreeCreditsDone >= 0 && s.degreeCreditsDone <= 500
+        && s.degreeCreditsTotal is int && s.degreeCreditsTotal >= 1 && s.degreeCreditsTotal <= 500
+        && s.daysRemaining is int && s.daysRemaining >= 0 && s.daysRemaining <= 3650
+        && s.dailyStudyFloorMins is int && s.dailyStudyFloorMins >= 0 && s.dailyStudyFloorMins <= 1440
+        && s.activeUsersTarget is int && s.activeUsersTarget >= 0 && s.activeUsersTarget <= 10000000
+        && s.shippingVelocity is string && s.shippingVelocity.size() <= 60
+        && s.avgCycleTime is string && s.avgCycleTime.size() <= 60;
+    }
+
+    function isValidMapList(arr, maxLen) {
+      return arr is list
+        && arr.size() <= maxLen
+        && (arr.size() == 0 || arr[0] is map);
+    }
+
+    function isValidStringList(arr, maxLen) {
+      return arr is list
+        && arr.size() <= maxLen
+        && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 128));
+    }
+
+    function isValidUser(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'displayName',
+          'photoURL',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'photoURL',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string && data.uid == request.auth.uid && data.uid == userId && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 254
+        && data.displayName is string && data.displayName.size() <= 120
+        && data.photoURL is string && data.photoURL.size() <= 512
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspace(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'schemaVersion',
+          'activeRoute',
+          'focusLockActive',
+          'selectedTaskId',
+          'settings',
+          'priorityTasks',
+          'academicUnits',
+          'studyBlocks',
+          'ventures',
+          'shippedReleases',
+          'growthHistory',
+          'clientProjects',
+          'scopeCreepItems',
+          'smokeFreeDays',
+          'cravingsBeaten',
+          'gymRunStreakDays',
+          'academicsStreakDays',
+          'trainingDays',
+          'lifts',
+          'habitTriggers',
+          'waitlistIdeas',
+          'parkedIdeaCount',
+          'acknowledgedNotifications',
+          'workHistory',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'schemaVersion',
+          'activeRoute',
+          'focusLockActive',
+          'selectedTaskId',
+          'settings',
+          'priorityTasks',
+          'academicUnits',
+          'studyBlocks',
+          'ventures',
+          'shippedReleases',
+          'growthHistory',
+          'clientProjects',
+          'scopeCreepItems',
+          'smokeFreeDays',
+          'cravingsBeaten',
+          'gymRunStreakDays',
+          'academicsStreakDays',
+          'trainingDays',
+          'lifts',
+          'habitTriggers',
+          'waitlistIdeas',
+          'parkedIdeaCount',
+          'acknowledgedNotifications',
+          'workHistory',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && data.ownerId == userId && isValidId(data.ownerId)
+        && data.schemaVersion is int && data.schemaVersion == 2
+        && data.activeRoute is string && data.activeRoute.size() <= 32
+        && data.activeRoute in ['command-center', 'school', 'ventures', 'clients', 'wellness', 'waitlist', 'history']
+        && data.focusLockActive is bool
+        && data.selectedTaskId is string && data.selectedTaskId.size() <= 128
+        && isValidSettingsMap(data.settings)
+        && isValidMapList(data.priorityTasks, 100)
+        && isValidMapList(data.academicUnits, 50)
+        && isValidMapList(data.studyBlocks, 100)
+        && isValidMapList(data.ventures, 50)
+        && isValidMapList(data.shippedReleases, 200)
+        && isValidMapList(data.growthHistory, 60)
+        && isValidMapList(data.clientProjects, 100)
+        && isValidMapList(data.scopeCreepItems, 100)
+        && data.smokeFreeDays is int && data.smokeFreeDays >= 0 && data.smokeFreeDays <= 100000
+        && data.cravingsBeaten is int && data.cravingsBeaten >= 0 && data.cravingsBeaten <= 1000000
+        && data.gymRunStreakDays is int && data.gymRunStreakDays >= 0 && data.gymRunStreakDays <= 100000
+        && data.academicsStreakDays is int && data.academicsStreakDays >= 0 && data.academicsStreakDays <= 100000
+        && isValidMapList(data.trainingDays, 14)
+        && isValidMapList(data.lifts, 50)
+        && isValidMapList(data.habitTriggers, 100)
+        && isValidMapList(data.waitlistIdeas, 200)
+        && data.parkedIdeaCount is int && data.parkedIdeaCount >= 0 && data.parkedIdeaCount <= 10000
+        && isValidStringList(data.acknowledgedNotifications, 50)
+        && isValidMapList(data.workHistory, 300)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // PII Isolation: Only owner can get/create/update their profile; listing is blocked
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUser(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUser(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoURL', 'updatedAt']);
+
+      allow delete: if false;
+
+      // Master Gate + Subcollection: User Workspaces
+      match /workspaces/{workspaceId} {
+        allow get: if isValidId(userId)
+          && isValidId(workspaceId)
+          && isOwner(userId)
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+
+        allow list: if false;
+
+        allow create: if isValidId(userId)
+          && isValidId(workspaceId)
+          && workspaceId == 'primary'
+          && isOwner(userId)
+          && isValidWorkspace(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && getAfter(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+
+        allow update: if isValidId(userId)
+          && isValidId(workspaceId)
+          && workspaceId == 'primary'
+          && isOwner(userId)
+          && isValidWorkspace(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'activeRoute',
+            'focusLockActive',
+            'selectedTaskId',
+            'settings',
+            'priorityTasks',
+            'academicUnits',
+            'studyBlocks',
+            'ventures',
+            'shippedReleases',
+            'growthHistory',
+            'clientProjects',
+            'scopeCreepItems',
+            'smokeFreeDays',
+            'cravingsBeaten',
+            'gymRunStreakDays',
+            'academicsStreakDays',
+            'trainingDays',
+            'lifts',
+            'habitTriggers',
+            'waitlistIdeas',
+            'parkedIdeaCount',
+            'acknowledgedNotifications',
+            'workHistory',
+            'updatedAt'
+          ]);
+
+        allow delete: if isValidId(userId)
+          && isValidId(workspaceId)
+          && isOwner(userId)
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+      }
+    }
+  }
+}

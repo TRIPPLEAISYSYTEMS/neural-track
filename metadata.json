@@ -1,0 +1,6 @@
+{
+  "name": "Neural Track",
+  "description": "Focus-first personal command center uniting academics, ventures, client pipeline, personal wellness, and an idea waitlist incubator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

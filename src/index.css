@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #040816;
+  --color-on-surface: #EEF4FF;
+  --color-on-surface-variant: #9EB0D4;
+  --color-surface-container-low: rgba(9, 17, 40, 0.78);
+  --color-surface-container: rgba(13, 24, 54, 0.80);
+  --color-surface-container-high: rgba(19, 33, 72, 0.88);
+  --color-surface-container-highest: rgba(28, 46, 94, 0.92);
+  --color-outline: #566B99;
+  --color-outline-variant: rgba(74, 108, 184, 0.28);
+
+  --color-primary: #00E5FF;
+  --color-on-primary: #001E29;
+  --color-primary-container: rgba(0, 58, 74, 0.88);
+  --color-on-primary-container: #9CF0FF;
+
+  --color-warning: #F59E0B;
+  --color-on-warning: #2A1700;
+  --color-warning-container: rgba(71, 42, 0, 0.85);
+  --color-on-warning-container: #FFDDB8;
+
+  --color-success: #10B981;
+  --color-on-success: #002113;
+  --color-success-container: rgba(0, 56, 36, 0.85);
+  --color-on-success-container: #6FFBBE;
+
+  --color-error: #FF5449;
+  --color-on-error: #410002;
+  --color-error-container: rgba(105, 0, 5, 0.85);
+  --color-on-error-container: #FFDAD6;
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 20px;
+  --spacing-gutter-xl: 24px;
+  --spacing-section: 24px;
+  --spacing-page-margin: 24px;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #040816;
+    color: #EEF4FF;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .focus-glow {
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.25);
+  }
+  .focus-card-glow {
+    box-shadow: 0 0 28px rgba(0, 229, 255, 0.11);
+  }
+  .pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .text-display-sm {
+    font-size: clamp(22px, 5vw, 28px);
+    line-height: 1.22;
+    letter-spacing: -0.5px;
+    font-weight: 700;
+  }
+  .text-headline-lg {
+    font-size: clamp(19px, 4vw, 22px);
+    line-height: 1.28;
+    letter-spacing: -0.3px;
+    font-weight: 600;
+  }
+  .text-headline-md {
+    font-size: 16px;
+    line-height: 22px;
+    letter-spacing: -0.2px;
+    font-weight: 600;
+  }
+  .text-title-sm {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: -0.1px;
+    font-weight: 600;
+  }
+  .text-body-md {
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.1px;
+    font-weight: 500;
+  }
+  .text-label-sm {
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.4px;
+    font-weight: 600;
+  }
+  .text-mono-lg {
+    font-size: clamp(20px, 4.5vw, 24px);
+    line-height: 28px;
+    letter-spacing: -0.5px;
+    font-weight: 600;
+  }
+  .text-mono-md {
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0px;
+    font-weight: 500;
+  }
+  .text-mono-sm {
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.2px;
+    font-weight: 500;
+  }
+}
+
+/* Custom scrollbar for midnight command center */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #040816;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(74, 108, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.5);
+}

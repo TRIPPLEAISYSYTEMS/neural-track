@@ -1,0 +1,12 @@
+{
+  "projectId": "marcus-telegram-access",
+  "appId": "1:969872290644:web:48461124f46265646e0ec1",
+  "apiKey": "AIzaSyBRpQLzvwsZeILzmpMLnGhEtTn-bysuajs",
+  "authDomain": "marcus-telegram-access.firebaseapp.com",
+  "firestoreDatabaseId": "ai-studio-e88856ed-cdd2-4ea4-a52f-7d6cd7572bcb",
+  "storageBucket": "marcus-telegram-access.firebasestorage.app",
+  "messagingSenderId": "969872290644",
+  "measurementId": "",
+  "oAuthClientId": "969872290644-vb1qj4bvgr9qr8kr3ds9od3bo3ee7idb.apps.googleusercontent.com",
+  "recaptchaSiteKey": ""
+}

@@ -1,0 +1,216 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile signed in via Google Auth",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication user UID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Google account email address",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name",
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "User avatar URL from Google profile",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp"
+        }
+      },
+      "required": ["uid", "email", "displayName", "photoURL", "createdAt", "updatedAt"]
+    },
+    "UserWorkspace": {
+      "title": "UserWorkspace",
+      "description": "Full persisted Neural Track productivity workspace for an authenticated user",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Authentication UID of the workspace owner",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "description": "Workspace schema version number"
+        },
+        "activeRoute": {
+          "type": "string",
+          "enum": [
+            "command-center",
+            "school",
+            "ventures",
+            "clients",
+            "wellness",
+            "waitlist",
+            "history"
+          ],
+          "maxLength": 32,
+          "description": "Last active navigation route"
+        },
+        "focusLockActive": {
+          "type": "boolean",
+          "description": "Whether Focus Lock mode is enabled"
+        },
+        "selectedTaskId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Currently selected task ID in Command Center"
+        },
+        "settings": {
+          "type": "object",
+          "description": "User workspace targets and preferences"
+        },
+        "priorityTasks": {
+          "type": "array",
+          "description": "Top daily non-negotiable tasks"
+        },
+        "academicUnits": {
+          "type": "array",
+          "description": "Academic courses and assignments"
+        },
+        "studyBlocks": {
+          "type": "array",
+          "description": "Completed and scheduled study micro-blocks"
+        },
+        "ventures": {
+          "type": "array",
+          "description": "Solo venture products and milestones"
+        },
+        "shippedReleases": {
+          "type": "array",
+          "description": "Shipped product release log"
+        },
+        "growthHistory": {
+          "type": "array",
+          "description": "6-month active user trajectory points"
+        },
+        "clientProjects": {
+          "type": "array",
+          "description": "Client pipeline delivery projects"
+        },
+        "scopeCreepItems": {
+          "type": "array",
+          "description": "Flagged out-of-scope client requests"
+        },
+        "smokeFreeDays": {
+          "type": "integer",
+          "description": "Consecutive smoke-free streak days"
+        },
+        "cravingsBeaten": {
+          "type": "integer",
+          "description": "Total resisted cravings count"
+        },
+        "gymRunStreakDays": {
+          "type": "integer",
+          "description": "Gym and run discipline streak days"
+        },
+        "academicsStreakDays": {
+          "type": "integer",
+          "description": "Daily study floor streak days"
+        },
+        "trainingDays": {
+          "type": "array",
+          "description": "Weekly 3+3 strength and run split"
+        },
+        "lifts": {
+          "type": "array",
+          "description": "Progressive overload lift records"
+        },
+        "habitTriggers": {
+          "type": "array",
+          "description": "Bad habit trigger recovery log"
+        },
+        "waitlistIdeas": {
+          "type": "array",
+          "description": "Parked ideas and incubator quadrant items"
+        },
+        "parkedIdeaCount": {
+          "type": "integer",
+          "description": "Count of parked waitlist ideas"
+        },
+        "acknowledgedNotifications": {
+          "type": "array",
+          "description": "IDs of acknowledged escalating reminders"
+        },
+        "workHistory": {
+          "type": "array",
+          "description": "Verified achievements and chronological work ledger"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last sync timestamp"
+        }
+      },
+      "required": [
+        "ownerId",
+        "schemaVersion",
+        "activeRoute",
+        "focusLockActive",
+        "selectedTaskId",
+        "settings",
+        "priorityTasks",
+        "academicUnits",
+        "studyBlocks",
+        "ventures",
+        "shippedReleases",
+        "growthHistory",
+        "clientProjects",
+        "scopeCreepItems",
+        "smokeFreeDays",
+        "cravingsBeaten",
+        "gymRunStreakDays",
+        "academicsStreakDays",
+        "trainingDays",
+        "lifts",
+        "habitTriggers",
+        "waitlistIdeas",
+        "parkedIdeaCount",
+        "acknowledgedNotifications",
+        "workHistory",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profile isolated to the authenticated owner"
+    },
+    "/users/{userId}/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/UserWorkspace" },
+      "description": "Private Neural Track workspace state owned by the user"
+    }
+  }
+}

@@ -1,0 +1,867 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neural Track — Command Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="858da30723e5e8b9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'surface': '#0B0D11',
+        'on-surface': '#EEF0FC',
+        'on-surface-variant': '#A8ABB6',
+        'surface-container-low': '#101319',
+        'surface-container': '#141820',
+        'surface-container-high': '#1B202B',
+        'surface-container-highest': '#232936',
+        'outline': '#5B5E68',
+        'outline-variant': '#232936',
+        'primary': '#00E5FF',
+        'on-primary': '#001F24',
+        'primary-container': '#00363D',
+        'on-primary-container': '#9CF0FF',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'warning-container': '#472A00',
+        'on-warning-container': '#FFDDB8',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'error': '#FF5449',
+        'on-error': '#410002',
+        'error-container': '#690005',
+        'on-error-container': '#FFDAD6',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-sm': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '28px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .focus-glow {
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.25);
+    }
+    .focus-card-glow {
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- App Shell: 3-Pane Focus-First Hybrid Workspace -->
+  <div class="min-h-screen w-full flex flex-col lg:flex-row bg-surface">
+
+    <!-- 1. Persistent Left Navigation Rail (240px) -->
+    <aside class="w-full lg:w-[240px] shrink-0 min-h-screen bg-surface-container-low border-b lg:border-b-0 lg:border-r border-outline-variant flex flex-col justify-between p-gutter-md gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-between px-2 pt-1">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded bg-primary-container border border-primary/40 flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">deployed_code</span>
+            </div>
+            <span class="font-headline text-headline-md text-on-surface tracking-tight" data-design-text-token="headline-md">Neural Track</span>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">v2.4</span>
+        </div>
+
+        <!-- Prominent Glowing FOCUS LOCK: ACTIVE Toggle -->
+        <div class="bg-surface-container border border-primary/40 rounded-md p-3 focus-card-glow flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-primary focus-glow shrink-0" aria-hidden="true"></span>
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">FOCUS LOCK</span>
+              <span id="focus-lock-status" class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">ACTIVE</span>
+            </div>
+          </div>
+          <!-- COMPONENT: toggle-standard -->
+          <button id="focus-lock-toggle" data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="true" aria-label="Focus Lock Active" class="relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full bg-primary focus-glow transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span id="focus-lock-thumb" class="translate-x-4 inline-block h-3.5 w-3.5 rounded-full bg-on-primary transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </div>
+
+        <!-- Domain Navigation Items -->
+        <nav aria-label="Workspace Domains" class="flex flex-col gap-1">
+          <a href="#command-center" class="flex items-center justify-between px-3 py-2 rounded bg-primary-container/60 border border-primary/30 text-on-primary-container transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px] text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">space_dashboard</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Command Center</span>
+            </span>
+            <span class="w-1.5 h-1.5 rounded-full bg-primary" aria-hidden="true"></span>
+          </a>
+
+          <a href="#school" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">School</span>
+            </span>
+            <span class="font-mono text-mono-sm text-warning" data-design-text-token="mono-sm">46h</span>
+          </a>
+
+          <a href="#ventures" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rocket_launch</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Ventures</span>
+            </span>
+            <span class="font-mono text-mono-sm text-success" data-design-text-token="mono-sm">+14%</span>
+          </a>
+
+          <a href="#clients" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">work</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Clients</span>
+            </span>
+            <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-label="Scope creep alert"></span>
+          </a>
+
+          <a href="#gym" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fitness_center</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Personal Wellness</span>
+            </span>
+            <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">Push</span>
+          </a>
+
+          <a href="#waitlist" class="flex items-center justify-between px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lightbulb</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Idea Waitlist</span>
+            </span>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">14</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Section: Locked Active Project Mini-Card -->
+      <div class="bg-surface-container border border-outline-variant rounded-md p-3.5 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Locked Project</span>
+          <span class="material-symbols-outlined text-[15px] text-primary" aria-hidden="true">lock</span>
+        </div>
+        <div class="flex items-baseline justify-between gap-2">
+          <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Client Portal MVP</span>
+          <span id="sidebar-progress-pct" class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">72%</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+          <div id="sidebar-progress-bar" class="h-full bg-primary rounded-full" style="width: 72%;"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column: Top Telemetry Bar + Fluid Workspace + Right Drawer -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 2. Top Telemetry & Quick-Capture Bar (64px height) -->
+      <header class="min-h-[64px] bg-surface-container-low border-b border-outline-variant px-gutter-xl py-2 flex flex-wrap items-center justify-between gap-4">
+        <!-- Left: Date, Daily Streak, Next Hard Deadline -->
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-mono-md text-on-surface tabular-nums whitespace-nowrap" data-design-text-token="mono-md">Tue, Dec 1</span>
+          <span class="h-4 w-px bg-outline-variant" aria-hidden="true"></span>
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-success-container text-on-success-container border border-success/30 font-label text-label-sm whitespace-nowrap">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">local_fire_department</span>
+            <span class="font-mono tabular-nums" data-design-text-token="label-sm">18d Streak</span>
+          </span>
+          <!-- Hard Deadline Countdown Pill -->
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-warning/30 font-mono text-mono-sm tabular-nums whitespace-nowrap">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+            <span data-design-text-token="mono-sm">CS-401 Exam · 46h 12m</span>
+          </span>
+        </div>
+
+        <!-- Center: Sleek Ctrl+K Global Quick-Capture Input Bar -->
+        <div class="flex-1 max-w-md min-w-[220px]">
+          <form id="quick-capture-form" class="relative flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">bolt</span>
+            <input id="quick-capture-input" type="text" placeholder="Capture task or dump idea to waitlist..." aria-label="Global quick capture" class="w-full bg-surface-container border border-outline-variant rounded pl-9 pr-16 py-1.5 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+            <kbd class="absolute right-2.5 px-1.5 py-0.5 rounded-sm bg-surface-container-highest border border-outline-variant font-mono text-mono-sm text-on-surface-variant">Ctrl+K</kbd>
+          </form>
+        </div>
+
+        <!-- Right: Integrated Pomodoro Timer + Notification Bell + Drawer Toggle -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2 bg-surface-container border border-outline-variant rounded px-2.5 py-1">
+            <span class="w-2 h-2 rounded-full bg-primary" id="pomo-dot" aria-hidden="true"></span>
+            <span id="pomo-display" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">25:00</span>
+            <button id="pomo-toggle" type="button" aria-label="Play or pause focus timer" class="inline-flex items-center justify-center w-6 h-6 rounded-sm bg-primary-container text-on-primary-container hover:bg-primary hover:text-on-primary transition-colors duration-state-change ease-state-change">
+              <span id="pomo-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+            </button>
+          </div>
+
+          <button type="button" aria-label="Notifications: 2 escalating reminders" class="relative inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary/50 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-warning" aria-label="Escalating reminder active"></span>
+          </button>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="drawer-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle context drawer" aria-expanded="true" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface hover:border-primary/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+            <span id="drawer-toggle-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">right_panel_close</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Workspace Body: Center Fluid Canvas + Collapsible Right Context Drawer -->
+      <div class="flex-1 flex flex-col xl:flex-row min-w-0">
+
+        <!-- 3. Main Dashboard Canvas (Center Fluid Area) -->
+        <main class="flex-1 min-w-0 p-gutter-xl flex flex-col gap-gutter-lg">
+
+          <!-- Top Hero Card: Active Focus Lock -->
+          <section aria-label="Active Focus Lock">
+            <article data-component-id="card-hero" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-primary/40 rounded-md p-gutter-lg focus-card-glow flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-start justify-between gap-4">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center gap-2.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-primary-container text-on-primary-container border border-primary/30 font-label text-label-sm" data-design-text-token="label-sm">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">lock</span>
+                      ACTIVE FOCUS LOCK
+                    </span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-sm bg-surface-container-highest text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+                      Client Work
+                    </span>
+                  </div>
+                  <h1 class="font-display text-display-sm text-on-surface text-balance" data-design-text-token="display-sm">Client Portal MVP</h1>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <div class="text-right">
+                    <span class="block font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cascading Progress</span>
+                    <span id="hero-progress-pct" class="font-mono text-mono-lg text-primary tabular-nums" data-design-text-token="mono-lg">72%</span>
+                  </div>
+                  <!-- COMPONENT: button-with-icon -->
+                  <button id="tunnel-vision-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">center_focus_strong</span>
+                    <span data-design-text-token="label-lg">Tunnel Vision Mode</span>
+                  </button>
+                </div>
+              </header>
+
+              <!-- Cascading Completion Progress Bar -->
+              <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+                <div id="hero-progress-bar" class="h-full bg-primary rounded-full transition-all duration-surface-enter" style="width: 72%;"></div>
+              </div>
+
+              <!-- Top 3 Non-Negotiable Priority Tasks -->
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Top 3 Non-Negotiable Priorities</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1 / 3 Done</span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-2" id="priority-task-list">
+                  <!-- Task 1 (Selected by default) -->
+                  <div role="button" tabindex="0" data-task-id="task-stripe" class="task-row flex items-center justify-between gap-3 p-3 rounded bg-surface-container-high border border-primary/40 cursor-pointer transition-colors duration-state-change ease-state-change">
+                    <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                      <input type="checkbox" class="priority-checkbox w-4 h-4 rounded-sm bg-surface-container-low border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+                      <span class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">Finalize Stripe webhook signature verification</span>
+                    </label>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Deep Focus</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">45m</span>
+                    </div>
+                  </div>
+
+                  <!-- Task 2 -->
+                  <div role="button" tabindex="0" data-task-id="task-invoice" class="task-row flex items-center justify-between gap-3 p-3 rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container-high hover:border-primary/30 cursor-pointer transition-colors duration-state-change ease-state-change">
+                    <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                      <input type="checkbox" class="priority-checkbox w-4 h-4 rounded-sm bg-surface-container-low border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+                      <span class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">Send Phase 2 milestone invoice &amp; scope sign-off</span>
+                    </label>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Admin</span>
+                      <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">15m</span>
+                    </div>
+                  </div>
+
+                  <!-- Task 3 -->
+                  <div role="button" tabindex="0" data-task-id="task-gym" class="task-row flex items-center justify-between gap-3 p-3 rounded bg-surface-container-low border border-outline-variant hover:bg-surface-container-high hover:border-primary/30 cursor-pointer transition-colors duration-state-change ease-state-change">
+                    <label class="flex items-center gap-3 cursor-pointer flex-1 min-w-0">
+                      <input type="checkbox" checked class="priority-checkbox w-4 h-4 rounded-sm bg-surface-container-low border-outline text-success focus:ring-success focus:ring-offset-surface">
+                      <span class="font-body text-body-md text-on-surface-variant line-through truncate" data-design-text-token="body-md">Complete Push A hypertrophy session + 205lb bench</span>
+                    </label>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Physical</span>
+                      <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">Done</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Middle Grid: 4-Column Domain Snapshot Cards -->
+          <section aria-label="Domain Snapshots" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-gutter-md items-stretch">
+
+            <!-- Card 1: School -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">school</span>
+                    <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">School</h2>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">46h</span>
+                </header>
+
+                <div class="bg-surface-container-low border border-outline-variant rounded p-2.5 flex items-center justify-between">
+                  <span class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Algorithms Final</span>
+                  <span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">Dec 3 · 09:00</span>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Semester Progress</span>
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">78%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 78%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-2 pt-2 border-t border-outline-variant">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Upcoming Assignments</span>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" checked class="w-3.5 h-3.5 rounded-sm bg-surface-container-low border-outline text-success focus:ring-success">
+                  <span class="text-body-sm text-on-surface-variant line-through" data-design-text-token="body-sm">DP Problem Set 7</span>
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" class="w-3.5 h-3.5 rounded-sm bg-surface-container-low border-outline text-primary focus:ring-primary">
+                  <span class="text-body-sm text-on-surface" data-design-text-token="body-sm">OS Lab #4 Writeup</span>
+                </label>
+              </div>
+            </article>
+
+            <!-- Card 2: Business Ventures -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">rocket_launch</span>
+                    <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Ventures</h2>
+                  </div>
+                  <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">$2.4k MRR</span>
+                </header>
+
+                <!-- KPI Sparkline Chart -->
+                <div class="bg-surface-container-low border border-outline-variant rounded p-2.5 flex flex-col gap-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">PulseKit SaaS</span>
+                    <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">+14.2%</span>
+                  </div>
+                  <svg viewBox="0 0 180 42" class="w-full h-10 overflow-visible" aria-label="Venture MRR sparkline">
+                    <defs>
+                      <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#10B981" stop-opacity="0.28"></stop>
+                        <stop offset="100%" stop-color="#10B981" stop-opacity="0"></stop>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 36 L26 32 L52 34 L78 24 L104 26 L130 16 L156 12 L180 6 L180 42 L0 42 Z" fill="url(#sparkFill)"></path>
+                    <path d="M0 36 L26 32 L52 34 L78 24 L104 26 L130 16 L156 12 L180 6" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    <circle cx="180" cy="6" r="3" fill="#10B981"></circle>
+                  </svg>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">v1.3 Launch Milestone</span>
+                    <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">64%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                    <div class="h-full bg-success rounded-full" style="width: 64%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+                <span class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Shipping Velocity</span>
+                <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">4.2 / wk</span>
+              </div>
+            </article>
+
+            <!-- Card 3: Client Work -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">work</span>
+                    <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Client Work</h2>
+                  </div>
+                  <!-- COMPONENT: badge-warning -->
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container border border-warning/30 font-label text-label-sm whitespace-nowrap">
+                    <span class="material-symbols-outlined text-[12px]" aria-hidden="true">warning</span>
+                    <span data-design-text-token="label-sm">Scope Creep</span>
+                  </span>
+                </header>
+
+                <!-- Mini Pipeline Status -->
+                <div class="grid grid-cols-4 gap-1 text-center">
+                  <div class="bg-surface-container-low border border-outline-variant rounded-sm py-1.5 px-1">
+                    <span class="block font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">1</span>
+                    <span class="block text-[10px] text-on-surface-variant">Discovery</span>
+                  </div>
+                  <div class="bg-primary-container/50 border border-primary/40 rounded-sm py-1.5 px-1">
+                    <span class="block font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">2</span>
+                    <span class="block text-[10px] text-on-primary-container">Active</span>
+                  </div>
+                  <div class="bg-surface-container-low border border-outline-variant rounded-sm py-1.5 px-1">
+                    <span class="block font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">1</span>
+                    <span class="block text-[10px] text-on-surface-variant">Review</span>
+                  </div>
+                  <div class="bg-surface-container-low border border-outline-variant rounded-sm py-1.5 px-1">
+                    <span class="block font-mono text-mono-md text-success tabular-nums" data-design-text-token="mono-md">4</span>
+                    <span class="block text-[10px] text-on-surface-variant">Delivered</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Client Portal MVP</span>
+                    <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">72%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 72%;"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+                <span class="text-body-sm text-warning" data-design-text-token="body-sm">+2 unbilled requests</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Due Fri</span>
+              </div>
+            </article>
+
+            <!-- Card 4: Gym Progress -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">fitness_center</span>
+                    <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Personal Wellness</h2>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Push A</span>
+                </header>
+
+                <!-- Progressive Overload Mini-Table -->
+                <div class="bg-surface-container-low border border-outline-variant rounded p-2.5 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between text-body-sm">
+                    <span class="text-on-surface" data-design-text-token="body-sm">Bench Press</span>
+                    <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">205 × 5 (+5)</span>
+                  </div>
+                  <div class="flex items-center justify-between text-body-sm">
+                    <span class="text-on-surface" data-design-text-token="body-sm">Overhead Press</span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">135 × 6</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Weekly Volume Bar Chart -->
+              <div class="flex flex-col gap-1.5 pt-2 border-t border-outline-variant">
+                <div class="flex items-center justify-between">
+                  <span class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Weekly Volume</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">18,420 lb</span>
+                </div>
+                <div class="grid grid-cols-7 gap-1.5 items-end h-9 pt-1">
+                  <div class="bg-success/80 rounded-sm h-6" title="Mon"></div>
+                  <div class="bg-success/80 rounded-sm h-8" title="Tue"></div>
+                  <div class="bg-surface-container-highest rounded-sm h-2" title="Wed"></div>
+                  <div class="bg-success/80 rounded-sm h-7" title="Thu"></div>
+                  <div class="bg-primary rounded-sm h-9" title="Fri (Today)"></div>
+                  <div class="bg-surface-container-highest rounded-sm h-3" title="Sat"></div>
+                  <div class="bg-surface-container-highest rounded-sm h-2" title="Sun"></div>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <!-- Bottom Row: 2-Column Split -->
+          <section aria-label="Analytics and Idea Waitlist" class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md items-stretch">
+
+            <!-- Left: Analytics & Consistency (Heatmap + Burn-down Chart) -->
+            <article data-component-id="card-analytics" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-5">
+              <header class="flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <h2 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Analytics &amp; Consistency</h2>
+                  <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Study, deep work &amp; gym habit density · 12 weeks</p>
+                </div>
+                <span class="font-mono text-mono-sm text-success tabular-nums shrink-0" data-design-text-token="mono-sm">91% adherence</span>
+              </header>
+
+              <!-- GitHub-Style Activity Heatmap -->
+              <div class="bg-surface-container-low border border-outline-variant rounded p-3 flex flex-col gap-2">
+                <div class="grid grid-cols-12 gap-1.5" aria-label="12-week consistency heatmap">
+                  <!-- Row 1 -->
+                  <span class="h-3 rounded-sm bg-success/30"></span><span class="h-3 rounded-sm bg-success/70"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-success/50"></span><span class="h-3 rounded-sm bg-surface-container-highest"></span><span class="h-3 rounded-sm bg-success/70"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-success/80"></span><span class="h-3 rounded-sm bg-success/40"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-success/90"></span><span class="h-3 rounded-sm bg-primary"></span>
+                  <!-- Row 2 -->
+                  <span class="h-3 rounded-sm bg-success/60"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-surface-container-highest"></span><span class="h-3 rounded-sm bg-success/70"></span><span class="h-3 rounded-sm bg-success/90"></span><span class="h-3 rounded-sm bg-success/40"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-success/70"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-success/50"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-primary"></span>
+                  <!-- Row 3 -->
+                  <span class="h-3 rounded-sm bg-surface-container-highest"></span><span class="h-3 rounded-sm bg-success/50"></span><span class="h-3 rounded-sm bg-success/80"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-success/60"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-success/40"></span><span class="h-3 rounded-sm bg-success/90"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-success/70"></span><span class="h-3 rounded-sm bg-success/80"></span><span class="h-3 rounded-sm bg-primary"></span>
+                  <!-- Row 4 -->
+                  <span class="h-3 rounded-sm bg-success/70"></span><span class="h-3 rounded-sm bg-success/90"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-success/40"></span><span class="h-3 rounded-sm bg-success/70"></span><span class="h-3 rounded-sm bg-surface-container-highest"></span><span class="h-3 rounded-sm bg-success/80"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-success/60"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-success"></span><span class="h-3 rounded-sm bg-primary"></span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-on-surface-variant">
+                  <span>Sep</span>
+                  <span>Oct</span>
+                  <span>Nov</span>
+                  <span class="text-primary font-mono">Dec</span>
+                </div>
+              </div>
+
+              <!-- Sprint Burn-down Progress Chart -->
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sprint Burn-Down (Client Portal MVP)</span>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">6 pts left</span>
+                </div>
+                <svg viewBox="0 0 320 76" class="w-full h-20 overflow-visible" aria-label="Sprint burn-down chart">
+                  <line x1="0" y1="70" x2="320" y2="70" stroke="#232936" stroke-width="1"></line>
+                  <line x1="0" y1="35" x2="320" y2="35" stroke="#232936" stroke-width="1" stroke-dasharray="3 3"></line>
+                  <line x1="0" y1="8" x2="320" y2="70" stroke="#5B5E68" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                  <path d="M0 8 L50 14 L100 18 L150 32 L200 38 L250 48 L280 52" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="280" cy="52" r="3.5" fill="#00E5FF"></circle>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Right: Idea Waitlist Incubator -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <h2 class="font-headline text-headline-md text-on-surface truncate" data-design-text-token="headline-md">Idea Waitlist Incubator</h2>
+                    <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Parked ideas ranked by Impact vs. Effort</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">14 queued</span>
+                </header>
+
+                <div class="flex flex-col gap-2.5">
+                  <!-- Idea 1 -->
+                  <div class="bg-surface-container-low border border-outline-variant rounded p-3 flex flex-col gap-2">
+                    <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">AI Syllabus &amp; Exam Flashcard Parser</span>
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">High Impact</span>
+                        <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Low Effort</span>
+                      </div>
+                      <button type="button" class="promote-btn shrink-0 px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-on-primary-container transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                        <span data-design-text-token="label-sm">Promote to Focus Slot</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Idea 2 -->
+                  <div class="bg-surface-container-low border border-outline-variant rounded p-3 flex flex-col gap-2">
+                    <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Automated Client Invoice Reminder Bot</span>
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">High Impact</span>
+                        <span class="px-2 py-0.5 rounded-sm bg-surface-container-highest text-on-surface-variant font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Med Effort</span>
+                      </div>
+                      <button type="button" class="promote-btn shrink-0 px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary/50 hover:text-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                        <span data-design-text-token="label-sm">Promote to Focus Slot</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Idea 3 -->
+                  <div class="bg-surface-container-low border border-outline-variant rounded p-3 flex flex-col gap-2">
+                    <span class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Gym Plate-Math Watch Complication</span>
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="px-2 py-0.5 rounded-sm bg-surface-container-highest text-on-surface-variant font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">Med Impact</span>
+                        <span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap" data-design-text-token="label-sm">High Effort</span>
+                      </div>
+                      <button type="button" class="promote-btn shrink-0 px-2.5 py-1 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary/50 hover:text-primary transition-colors duration-state-change ease-state-change whitespace-nowrap">
+                        <span data-design-text-token="label-sm">Promote to Focus Slot</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </section>
+        </main>
+
+        <!-- 4. Collapsible Right Context Drawer (320px width) -->
+        <aside id="context-drawer" class="w-full xl:w-[320px] shrink-0 bg-surface-container-low border-t xl:border-t-0 xl:border-l border-outline-variant p-gutter-lg flex flex-col gap-5">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-3">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">Task Context</span>
+              <h2 id="drawer-task-title" class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Finalize Stripe webhook verification</h2>
+            </div>
+          </div>
+
+          <!-- Subtask Checklist -->
+          <fieldset data-component-id="checkbox-group" data-component-type="checkbox" data-component-variant="group" class="flex flex-col gap-2.5">
+            <legend class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider mb-1" data-design-text-token="label-sm">Subtask Checklist</legend>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded-sm bg-surface-container border-outline text-success focus:ring-success">
+              <span class="text-body-sm text-on-surface-variant line-through" data-design-text-token="body-sm">Verify raw body buffer middleware</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" class="w-4 h-4 rounded-sm bg-surface-container border-outline text-primary focus:ring-primary">
+              <span class="text-body-sm text-on-surface" data-design-text-token="body-sm">Add idempotency key on invoice.paid</span>
+            </label>
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" class="w-4 h-4 rounded-sm bg-surface-container border-outline text-primary focus:ring-primary">
+              <span class="text-body-sm text-on-surface" data-design-text-token="body-sm">Test replay protection in staging</span>
+            </label>
+          </fieldset>
+
+          <!-- Smart Escalating Reminders -->
+          <div class="flex flex-col gap-2 pt-3 border-t border-outline-variant">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Escalating Reminders</span>
+            <div class="grid grid-cols-3 gap-2">
+              <span class="text-center py-1.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">24h ✓</span>
+              <span class="text-center py-1.5 rounded-sm bg-warning-container border border-warning/40 font-mono text-mono-sm text-on-warning-container" data-design-text-token="mono-sm">2h Active</span>
+              <span class="text-center py-1.5 rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">15m Lock</span>
+            </div>
+          </div>
+
+          <!-- File / Link Attachments -->
+          <div class="flex flex-col gap-2 pt-3 border-t border-outline-variant">
+            <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Attachments</span>
+            <a href="#attachment-1" class="flex items-center justify-between p-2.5 rounded bg-surface-container border border-outline-variant hover:border-primary/40 transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">description</span>
+                <span class="text-body-sm text-on-surface truncate" data-design-text-token="body-sm">stripe-webhook-spec.pdf</span>
+              </span>
+              <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">420KB</span>
+            </a>
+            <a href="#attachment-2" class="flex items-center justify-between p-2.5 rounded bg-surface-container border border-outline-variant hover:border-primary/40 transition-colors duration-state-change ease-state-change">
+              <span class="flex items-center gap-2 min-w-0">
+                <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">link</span>
+                <span class="text-body-sm text-on-surface truncate" data-design-text-token="body-sm">staging-webhook-logs</span>
+              </span>
+              <span class="material-symbols-outlined text-[15px] text-on-surface-variant" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+
+          <!-- Quick Scratchpad -->
+          <div class="flex flex-col gap-2 pt-3 border-t border-outline-variant flex-1">
+            <label for="scratchpad-notes" class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Quick Scratchpad</label>
+            <textarea id="scratchpad-notes" rows="5" class="w-full flex-1 bg-surface-container border border-outline-variant rounded p-3 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-none" placeholder="Jot down edge cases or blocker notes...">Check Express raw body parser order before JSON middleware. Client requested extra CSV export—log as Scope Creep item.</textarea>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Tunnel Vision Mode Glassmorphic Overlay Modal -->
+  <div id="tunnel-modal" class="hidden fixed inset-0 z-50 bg-surface/80 backdrop-blur-md flex items-center justify-center p-6" role="dialog" aria-modal="true" aria-labelledby="tunnel-modal-title">
+    <div class="w-full max-w-lg bg-surface-container/90 border border-primary/50 rounded-md p-gutter-xl focus-card-glow flex flex-col gap-6">
+      <div class="flex items-center justify-between">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">center_focus_strong</span>
+          TUNNEL VISION MODE
+        </span>
+        <button id="close-tunnel-btn" type="button" aria-label="Exit Tunnel Vision Mode" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container-high border border-outline-variant text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-2">
+        <span class="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">Single Active Task</span>
+        <h2 id="tunnel-modal-title" class="font-headline text-headline-lg text-on-surface">Finalize Stripe webhook signature verification</h2>
+        <p class="text-body-md text-on-surface-variant">All secondary domains and waitlist queues are muted until this sprint block completes.</p>
+      </div>
+      <div class="bg-surface-container-low border border-outline-variant rounded-md p-4 flex items-center justify-between">
+        <span class="font-mono text-mono-lg text-primary tabular-nums" id="modal-pomo-display">25:00</span>
+        <button id="exit-tunnel-action" type="button" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container">
+          Return to Command Center
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const lockBtn = document.getElementById('focus-lock-toggle');
+      const lockThumb = document.getElementById('focus-lock-thumb');
+      const lockStatus = document.getElementById('focus-lock-status');
+      if (lockBtn) {
+        lockBtn.addEventListener('click', () => {
+          const isActive = lockBtn.getAttribute('aria-checked') === 'true';
+          lockBtn.setAttribute('aria-checked', String(!isActive));
+          lockBtn.classList.toggle('bg-primary', !isActive);
+          lockBtn.classList.toggle('focus-glow', !isActive);
+          lockBtn.classList.toggle('bg-surface-container-highest', isActive);
+          lockThumb.classList.toggle('translate-x-4', !isActive);
+          lockThumb.classList.toggle('translate-x-0.5', isActive);
+          lockStatus.textContent = !isActive ? 'ACTIVE' : 'PAUSED';
+        });
+      }
+
+      const drawerBtn = document.getElementById('drawer-toggle-btn');
+      const drawer = document.getElementById('context-drawer');
+      const drawerIcon = document.getElementById('drawer-toggle-icon');
+      if (drawerBtn && drawer) {
+        drawerBtn.addEventListener('click', () => {
+          const isHidden = drawer.classList.toggle('hidden');
+          drawerBtn.setAttribute('aria-expanded', String(!isHidden));
+          drawerIcon.textContent = isHidden ? 'right_panel_open' : 'right_panel_close';
+        });
+      }
+
+      let secondsLeft = 25 * 60;
+      let timerInterval = null;
+      const pomoDisplay = document.getElementById('pomo-display');
+      const modalPomoDisplay = document.getElementById('modal-pomo-display');
+      const pomoToggle = document.getElementById('pomo-toggle');
+      const pomoIcon = document.getElementById('pomo-icon');
+
+      function renderTimer() {
+        const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+        const secs = String(secondsLeft % 60).padStart(2, '0');
+        const formatted = mins + ':' + secs;
+        if (pomoDisplay) pomoDisplay.textContent = formatted;
+        if (modalPomoDisplay) modalPomoDisplay.textContent = formatted;
+      }
+
+      if (pomoToggle) {
+        pomoToggle.addEventListener('click', () => {
+          if (timerInterval) {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            pomoIcon.textContent = 'play_arrow';
+          } else {
+            pomoIcon.textContent = 'pause';
+            timerInterval = setInterval(() => {
+              if (secondsLeft > 0) {
+                secondsLeft -= 1;
+                renderTimer();
+              }
+            }, 1000);
+          }
+        });
+      }
+
+      const tunnelBtn = document.getElementById('tunnel-vision-btn');
+      const tunnelModal = document.getElementById('tunnel-modal');
+      const closeTunnelBtn = document.getElementById('close-tunnel-btn');
+      const exitTunnelAction = document.getElementById('exit-tunnel-action');
+      if (tunnelBtn && tunnelModal) {
+        tunnelBtn.addEventListener('click', () => tunnelModal.classList.remove('hidden'));
+        if (closeTunnelBtn) closeTunnelBtn.addEventListener('click', () => tunnelModal.classList.add('hidden'));
+        if (exitTunnelAction) exitTunnelAction.addEventListener('click', () => tunnelModal.classList.add('hidden'));
+      }
+
+      const quickInput = document.getElementById('quick-capture-input');
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (quickInput) quickInput.focus();
+        }
+      });
+
+      const taskRows = document.querySelectorAll('.task-row');
+      const drawerTitle = document.getElementById('drawer-task-title');
+      taskRows.forEach((row) => {
+        row.addEventListener('click', (e) => {
+          if (e.target.tagName === 'INPUT') return;
+          taskRows.forEach((r) => {
+            r.classList.remove('bg-surface-container-high', 'border-primary/40');
+            r.classList.add('bg-surface-container-low', 'border-outline-variant');
+          });
+          row.classList.remove('bg-surface-container-low', 'border-outline-variant');
+          row.classList.add('bg-surface-container-high', 'border-primary/40');
+          const labelSpan = row.querySelector('label span');
+          if (drawerTitle && labelSpan) {
+            drawerTitle.textContent = labelSpan.textContent;
+          }
+        });
+      });
+
+      const checkboxes = document.querySelectorAll('.priority-checkbox');
+      const heroPct = document.getElementById('hero-progress-pct');
+      const heroBar = document.getElementById('hero-progress-bar');
+      const sidePct = document.getElementById('sidebar-progress-pct');
+      const sideBar = document.getElementById('sidebar-progress-bar');
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const checkedCount = Array.from(checkboxes).filter((c) => c.checked).length;
+          const pct = Math.min(100, 62 + checkedCount * 10);
+          if (heroPct) heroPct.textContent = pct + '%';
+          if (heroBar) heroBar.style.width = pct + '%';
+          if (sidePct) sidePct.textContent = pct + '%';
+          if (sideBar) sideBar.style.width = pct + '%';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
